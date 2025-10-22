@@ -154,8 +154,7 @@ GCODE.gCodeReader = (function () {
             this.clear();
 
             var totalSize = reader.target.result.length;
-            // With a regex split below as previous, memory usage is huge & takes longer.
-            lines = reader.target.result.replace("\r\n", "\n").split("\n");
+            lines = reader.target.result.split(/[\r\n]/g);
             reader.target.result = null;
             prepareGCode(totalSize);
 
